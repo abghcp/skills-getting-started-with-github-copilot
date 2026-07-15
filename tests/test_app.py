@@ -15,12 +15,15 @@ def reset_activities():
 
 
 def test_unregister_participant_removes_them():
+    # Arrange
     client = TestClient(app)
 
+    # Act
     response = client.delete(
         "/activities/Chess%20Club/unregister?email=michael@mergington.edu"
     )
 
+    # Assert
     assert response.status_code == 200
     assert "michael@mergington.edu" not in activities["Chess Club"]["participants"]
     assert response.json()["message"] == "Unregistered michael@mergington.edu from Chess Club"
